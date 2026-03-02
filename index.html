@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>BirthdayBoy - 18th</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="bg-hearts-container"></div>
+
+    <audio id="audio-pthtmbh" src="pthtmbh.mp3" loop></audio>
+    <audio id="audio-abouty" src="Abouty.mp3" loop></audio>
+    <audio id="audio-you" src="you.mp3" loop></audio>
+    <audio id="audio-love" src="love.mp3" loop></audio>
+    <audio id="audio-garbera" src="garbera.mp3" loop></audio>
+    <audio id="audio-alex" src="alex.mp3" loop></audio>
+    <audio id="audio-fyoung" src="fyoung.mp3" loop></audio>
+    <audio id="audio-swell" src="swell.mp3" loop></audio>
+    <audio id="audio-2112" src="2112.mp3" loop></audio>
+
+    <div id="boot-overlay" onclick="powerOn()">
+        <div class="power-ui">
+            <div class="power-btn">⏻ TURN ON</div>
+            <p class="blink text-sweet" style="color:#fff; font-size:14px;">Tap to Start</p>
+        </div>
+    </div>
+
+    <div id="app-wrapper">
+        <div class="gb-body pastel-theme">
+            
+            <div class="gb-header">
+                <div class="brand-text">BIRTHDAY<span class="ver">BOY</span></div>
+                <div class="battery-led">
+                    <div class="led" id="power-led"></div>
+                    <span>BATT</span>
+                </div>
+            </div>
+
+            <div class="screen-bezel">
+                <div class="screen-glass">
+                    <div class="scanlines"></div>
+                    <div class="viewport" id="viewport">
+                        
+                        <div id="slide-1" class="gb-slide active">
+                            <div class="opening-animation">
+                                <div class="pixel-shark-art" id="sprite-shark"></div>
+                                <div class="pixel-heart" id="sprite-love" style="opacity: 0; margin-top: 10px;"></div>
+                                <div class="pixel-chick-art" id="sprite-chick"></div>
+                            </div>
+                            <h1 class="pixel-title mt-2 pulse-text">READY?</h1>
+                            <p class="sys-hint blink">Wait... then Press START</p>
+                        </div>
+
+                        <div id="slide-2" class="gb-slide">
+                            <h2 class="menu-title">MAIN MENU</h2>
+                            <div class="menu-container">
+                                <div class="menu-list" id="menu-list">
+                                    <div class="menu-item active" data-id="3">1. The Journey (Time)</div>
+                                    <div class="menu-item" data-id="4">2. You (LANY)</div>
+                                    <div class="menu-item" data-id="5">3. Strawberry Matcha</div>
+                                    <div class="menu-item" data-id="6">4. Gacha Present</div>
+                                    <div class="menu-item" data-id="7">5. Gerbera Garden</div>
+                                    <div class="menu-item" data-id="8">6. Mario Mini Game</div>
+                                    <div class="menu-item" data-id="9">7. Photobooth</div>
+                                    <div class="menu-item" data-id="10">8. Safe House</div>
+                                    <div class="menu-item" data-id="11">9. Secret Letter</div>
+                                </div>
+                            </div>
+                            <p class="sys-hint">D-PAD: Scroll | (A): Pilih</p>
+                        </div>
+
+                        <div id="slide-3" class="gb-slide">
+                            <div class="earth-container">
+                                <div class="pixel-earth" style="font-size: 40px;">🌍</div>
+                            </div>
+                            <h2 class="pixel-title mt-2">18 TAHUN</h2>
+                            <p class="sweet-text text-black mt-1">03.03.2008 - 03.03.2026</p>
+                            <div class="timeline-text mt-1 sweet-text text-black">
+                                <p>Sudah 6574 hari sejak kamu lahir...</p>
+                                <p>Happy birthday yang ke-18 jagratara harlan!</p>
+                            </div>
+                            <p class="sys-hint blink">Press (A) Next</p>
+                        </div>
+
+                        <div id="slide-4" class="gb-slide">
+                            <div class="pixel-frame">
+                                <img src="4.jpg" alt="You" id="slide4-media">
+                            </div>
+                            <div class="lyrics-container retro-border mt-1" style="width: 90%;">
+                                <p id="lyric-display" class="lyric-line text-black" style="font-size:8px;">Waiting for lyrics...</p>
+                            </div>
+                            <p class="sys-hint blink">Press (A) Next</p>
+                        </div>
+
+                        <div id="slide-5" class="gb-slide">
+                            <h2 class="pixel-title">Make a Wish</h2>
+                            <div class="cake-container mt-2">
+                                <div class="strawberry-matcha-cake">
+                                    <div class="pixel-flame" id="matcha-flame"></div>
+                                    <div class="candle-stick"></div>
+                                    <div class="cake-icing"></div>
+                                    <div class="cake-sponge"></div>
+                                </div>
+                            </div>
+                            <p class="sweet-text text-black mt-2" id="cake-wish-msg">Semoga harimu semanis matcha ini!</p>
+                            <div class="meter-box mt-1"><div id="blow-meter" class="meter-fill"></div></div>
+                            <p class="sys-hint blink" id="blow-hint">Tahan (A) untuk meniup lilin</p>
+                            <button class="arcade-btn hidden mt-1" id="cake-next-btn" style="font-size:8px; padding:5px;">NEXT (A)</button>
+                        </div>
+
+                        <div id="slide-6" class="gb-slide">
+                            <h2 class="pixel-title mb-1">Gacha Kado!</h2>
+                            <div class="gachapon mt-1">
+                                <div class="g-glass">
+                                    <div class="g-ball" style="background:#ff4757; top:20px; left:10px;"></div>
+                                    <div class="g-ball" style="background:#1e90ff; top:30px; left:35px;"></div>
+                                    <div class="g-ball" style="background:#ffa502; top:10px; left:25px;"></div>
+                                    <div class="g-ball" style="background:#2ed573; top:40px; left:15px;"></div>
+                                </div>
+                                <div class="g-base">
+                                    <div class="g-knob" id="g-knob"></div>
+                                    <div class="g-dispense"></div>
+                                </div>
+                            </div>
+                            <div class="gacha-result hidden mt-1" id="gacha-res"></div>
+                            <p class="sys-hint blink" id="gacha-hint">Press (A) untuk Spin</p>
+                        </div>
+
+                        <div id="slide-7" class="gb-slide garden-bg">
+                            <div class="garden-ui">
+                                <div>LVL: <span id="g-lvl">1</span></div>
+                                <div>GROWTH
+                                    <div class="growth-bar-container"><div class="growth-bar-fill" id="g-health"></div></div>
+                                </div>
+                                <div>SCORE: <span id="g-score">0</span></div>
+                            </div>
+                            
+                            <div class="gerbera-scene" style="margin-top: 40px; display: flex; align-items: flex-end; height: 90px; width: 100%; justify-content: center; gap: 20px;">
+                                <div class="gerbera-flower text-red stage-1" id="flower-1"><div class="gerbera-head"></div><div class="gerbera-stem"></div></div>
+                                <div class="gerbera-flower text-orange stage-1" id="flower-2"><div class="gerbera-head"></div><div class="gerbera-stem"></div></div>
+                                <div class="gerbera-flower text-yellow stage-1" id="flower-3"><div class="gerbera-head"></div><div class="gerbera-stem"></div></div>
+                            </div>
+
+                            <div class="garden-ui-bottom" style="position:absolute; bottom:15px; font-size: 7px; text-align:center; width:100%;">
+                                <div style="margin-bottom: 5px;">FLOWERS: 3</div>
+                                <div class="blink" id="garden-hint">GROWTH PROGRESS - Press (A)</div>
+                                <div id="gerbera-msg" class="hidden mt-1 sweet-text text-black" style="background:rgba(255,255,255,0.8); padding:5px; border:2px solid #000;">"Cari makna tiga garbera di google"</div>
+                            </div>
+                        </div>
+
+                        <div id="slide-8" class="gb-slide">
+                            <h2 class="pixel-title">JUMP GAME</h2>
+                            <div class="game-hud retro-border mt-1" style="font-size: 8px;">SCORE: <span id="mg-score" class="text-red">0</span>/5</div>
+                            <div class="mini-game-canvas retro-border" id="mini-game-area" style="position:relative; width:100%; height:100px; margin-top:10px; overflow:hidden; background:#87CEEB;">
+                                <div id="mario-player" class="pixel-mario"></div>
+                                <div id="mario-obstacle" class="pixel-pipe hidden"></div>
+                                <div class="ground-line"></div>
+                            </div>
+                            <button class="arcade-btn mt-1" id="btn-start-mg" style="font-size:8px; padding:5px;">START (A)</button>
+                            <div id="game-end-msg" class="hidden mt-1 sweet-text text-black">"wish u all the best sayanggg"</div>
+                            <p class="sys-hint hidden" id="mg-hint">Press (A) Next</p>
+                            <p class="sys-hint" id="mg-jump-hint">Press (A) to Jump</p>
+                        </div>
+
+                        <div id="slide-9" class="gb-slide">
+                            <h2 class="pixel-title">KENANGAN</h2>
+                            <div class="photobooth-container" id="pb-container">
+                                <div class="photo-strip" id="pb-strip">
+                                    <div class="polaroid"><img src="1.jpg"><p class="sweet-text mt-1">Momen pertama</p></div>
+                                    <div class="polaroid"><img src="2.jpg"><p class="sweet-text mt-1">Ketawa bareng</p></div>
+                                    <div class="polaroid"><img src="3.jpg"><p class="sweet-text mt-1">Happy Birthday!</p></div>
+                                </div>
+                            </div>
+                            <p class="sys-hint">D-PAD (Up/Down): Scroll | (A) Next</p>
+                        </div>
+
+                        <div id="slide-10" class="gb-slide">
+                            <h2 class="pixel-title">Safe House</h2>
+                            <div class="house-scene mt-2" style="position: relative; height: 80px;">
+                                <div class="pixel-house-art"></div>
+                                <div class="chibi-art hidden" id="chibi-char">
+                                    <div class="chibi-head"></div>
+                                    <div class="chibi-body"></div>
+                                    <div class="chibi-legs"></div>
+                                </div>
+                            </div>
+                            <div class="dialog-box retro-border hidden bounce mt-1" id="house-dialog" style="margin-top:20px;">
+                                <p class="sweet-text text-black" style="font-size:10px;">"Kapanpun kamu merasa sendiri, cape dan lain hal. I always here for u sayang"</p>
+                            </div>
+                            <p class="sys-hint blink" id="house-hint">Press (A) untuk ketuk pintu</p>
+                        </div>
+
+                        <div id="slide-11" class="gb-slide">
+                            <div id="lock-screen" style="width: 100%; text-align: center;">
+                                <h2 class="pixel-title text-red">ENTER PIN</h2>
+                                <p class="sweet-text text-black" style="font-size:8px; margin-bottom:15px;">D-PAD: Atur Angka | (A): Enter</p>
+                                <div class="retro-border" id="passcode-input" style="font-size: 14px; letter-spacing: 2px;"></div>
+                            </div>
+
+                            <div id="letter-screen" class="hidden" style="width: 100%; height: 100%;">
+                                <div class="letter-paper retro-border" id="letter-scroll-area">
+                                    <div id="type-area" class="type-area sweet-text text-black" style="font-size:10px;"></div>
+                                    <div class="cursor-blink text-red mt-1" id="type-cursor" style="display:none; font-size:8px;">▼ (A) Lanjut</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="hardware-panel">
+                <div class="brand-logo-bottom">Nintendo</div>
+                
+                <div class="main-controls">
+                    <div class="d-pad">
+                        <div class="cross vert"></div>
+                        <div class="cross horz"></div>
+                        <div class="center-pivot"></div>
+                        <button class="hitbox up" id="btn-up"></button>
+                        <button class="hitbox down" id="btn-down"></button>
+                        <button class="hitbox left" id="btn-left"></button>
+                        <button class="hitbox right" id="btn-right"></button>
+                    </div>
+                    
+                    <div class="ab-buttons">
+                        <div class="btn-pack"><button class="round-btn btn-b" id="btn-b"></button><span class="btn-lbl">B</span></div>
+                        <div class="btn-pack"><button class="round-btn btn-a" id="btn-a"></button><span class="btn-lbl">A</span></div>
+                    </div>
+                </div>
+
+                <div class="bottom-system-controls">
+                    <div class="sys-btn-group">
+                        <button class="pill-btn" id="btn-select"></button>
+                        <span>SELECT</span>
+                    </div>
+                    <div class="sys-btn-group">
+                        <button class="pill-btn" id="btn-start"></button>
+                        <span>START</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="speaker-grille">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
